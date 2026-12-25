@@ -61,10 +61,7 @@ jobs:
 
     - run: uv sync
 
-    - uses: j178/prek-action@44924fe9ef4a6f88253c4b6b1bf11c689d3ce53d # v3.1.0
-      with:
-        # keep in sync with uv.lock
-        prek-version: '0.5.7'
+    - run: uv run prek run --all-files --show-diff-on-failure
 
   build:
     needs:
