@@ -125,5 +125,11 @@ jobs:
 
       # uv detects the ambient OIDC credentials (id-token: write + the
       # annotated-types environment) and mints the trusted-publishing token itself.
+      # `--attestations always` stops the upload if signing fails. Signing is a uv
+      # preview feature, so it also needs the `--preview-features` flag.
       - name: upload to pypi
-        run: uv publish --trusted-publishing always
+        run: >-
+          uv publish
+          --trusted-publishing always
+          --preview-features pypi-attestations
+          --attestations always
