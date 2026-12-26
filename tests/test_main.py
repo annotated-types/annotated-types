@@ -155,3 +155,21 @@ def a_predicate_fn(x: object) -> bool:
 )
 def test_predicate_repr(pred: annotated_types.Predicate, repr_: str) -> None:
     assert repr(pred) in repr_
+
+
+@pytest.mark.parametrize(
+    ("annotation", "predicate"),
+    [
+        (annotated_types.IsNotFinite[float], math.isfinite),
+        (annotated_types.IsNotNan[float], math.isnan),
+        (annotated_types.IsNotInfinite[float], math.isinf),
+    ],
+)
+def test_negated_predicate_annotation_can_be_used_as_a_cache_key(
+    annotation: object, predicate: Callable[[float], bool]
+) -> None:
+    equivalent = Annotated[float, annotated_types.Predicate(annotated_types.Not(predicate))]
+    marker = object()
+    cache = {annotation: marker}
+
+    assert cache[equivalent] is marker

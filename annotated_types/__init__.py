@@ -340,7 +340,7 @@ class Predicate(BaseMetadata):
         return f"{self.__class__.__name__}({name})"
 
 
-@dataclass
+@dataclass(frozen=True)
 class Not:
     func: Callable[[Any], bool]
 
